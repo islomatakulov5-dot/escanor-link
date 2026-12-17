@@ -3,113 +3,205 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#07080c">
+<meta name="theme-color" content="#090503">
 <meta name="robots" content="noindex">
-<title>KILLRUSH</title>
+<title>ESCANOR</title>
 <style>
-:root{--ana:#ffb400;--ikinci:#ff3b3b;--arka:#07080c;--yazi:#f4f6fb;--soluk:#9aa3b5}
+:root{--ana:#ffb400;--ikinci:#ff4d1a;--arka:#070403;--yazi:#fff6e2;--soluk:#c2ab86}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%}
-body{background:var(--arka);color:var(--yazi);font:16px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
-canvas#kivilcim{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
-.isik{position:fixed;inset:-30%;z-index:0;pointer-events:none;background:radial-gradient(40% 30% at 20% 20%,color-mix(in srgb,var(--ikinci) 35%,transparent),transparent 70%),radial-gradient(45% 35% at 85% 75%,color-mix(in srgb,var(--ana) 30%,transparent),transparent 70%);filter:blur(30px);animation:suzul 14s ease-in-out infinite alternate}
-@keyframes suzul{to{transform:translate(4%,-3%) rotate(8deg)}}
-main{position:relative;z-index:1;max-width:460px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 28px) 18px calc(env(safe-area-inset-bottom) + 28px)}
-.kahraman{position:relative;display:grid;place-items:center;margin-bottom:18px}
-.cerceve{width:min(62vw,250px);aspect-ratio:3/4;border-radius:26px;position:relative;overflow:hidden;background:linear-gradient(160deg,#151823,#0b0d14);box-shadow:0 0 0 1px #ffffff14,0 30px 80px -20px color-mix(in srgb,var(--ana) 45%,transparent)}
-.cerceve::before{content:"";position:absolute;inset:-2px;border-radius:28px;padding:2px;background:conic-gradient(from var(--aci,0deg),var(--ana),var(--ikinci),transparent 40%,var(--ana));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:don 5s linear infinite}
-@property --aci{syntax:'<angle>';initial-value:0deg;inherits:false}
-@keyframes don{to{--aci:360deg}}
-.cerceve img{width:100%;height:100%;object-fit:cover;display:block}
-.bos{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--soluk);font-size:13px;padding:20px}
-.bos svg{width:64%;opacity:.5;margin-bottom:8px}
-h1{font-size:clamp(44px,14vw,64px);font-weight:900;letter-spacing:.06em;line-height:1;text-align:center;margin-top:-34px;position:relative;
-  background:linear-gradient(100deg,#fff 0%,var(--ana) 35%,#fff 50%,var(--ikinci) 70%,#fff 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
-  animation:parla 5s linear infinite;text-shadow:0 0 30px color-mix(in srgb,var(--ana) 25%,transparent)}
-@keyframes parla{to{background-position:-250% 0}}
-.slogan{text-align:center;color:var(--soluk);letter-spacing:.18em;font-size:12px;margin:10px 0 26px}
-.izgara{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.dugme{--r:#888;position:relative;display:flex;align-items:center;gap:10px;padding:16px 14px;border-radius:18px;text-decoration:none;color:var(--yazi);font-weight:700;
-  background:linear-gradient(145deg,color-mix(in srgb,var(--r) 22%,#10121a),#0d0f16);border:1px solid color-mix(in srgb,var(--r) 45%,transparent);
-  box-shadow:0 10px 30px -14px var(--r);transform:translateY(14px);opacity:0;animation:gel .6s cubic-bezier(.2,.8,.2,1) forwards;overflow:hidden}
-.dugme::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,#ffffff22 50%,transparent 70%);transform:translateX(-100%);transition:transform .6s}
-.dugme:active{transform:scale(.97)}.dugme:hover::after{transform:translateX(100%)}
-.dugme .nokta{width:34px;height:34px;border-radius:11px;background:var(--r);display:grid;place-items:center;color:#000;font-weight:900;font-size:15px;flex:none;box-shadow:0 0 18px -2px var(--r)}
-.dugme small{display:block;font-weight:500;color:var(--soluk);font-size:11px}
-.dugme.yakinda{filter:saturate(.25);opacity:.55!important;pointer-events:none}
+html{background:var(--arka)}
+body{color:var(--yazi);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+.zemin,#video,.perde,#kor{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.zemin{background:radial-gradient(95% 52% at 50% 17%,#6b2a00 0%,#260d02 45%,var(--arka) 80%)}
+#video{object-fit:cover}
+#video[hidden]{display:none}
+.perde{background:linear-gradient(180deg,#00000022 0%,#00000044 45%,#000000bb 100%)}
+main{position:relative;z-index:1;max-width:460px;margin:0 auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;justify-content:center;padding:calc(env(safe-area-inset-top) + 14px) 18px calc(env(safe-area-inset-bottom) + 16px)}
+
+/* güneş arması */
+.arma{position:relative;width:min(58vw,232px);aspect-ratio:1;margin:0 auto 6px}
+.arma svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.arma .donen{transform-origin:120px 120px;animation:don 42s linear infinite}
+.arma .ters{transform-origin:120px 120px;animation:don 28s linear infinite reverse}
+.hale{position:absolute;inset:-14%;border-radius:50%;background:radial-gradient(closest-side,#ffb400aa 0%,#ff5a0055 45%,transparent 100%);animation:nefes 3.6s ease-in-out infinite}
+.arma img{position:absolute;left:24%;top:24%;width:52%;height:52%;object-fit:cover;border-radius:50%}
+@keyframes don{to{transform:rotate(360deg)}}
+@keyframes nefes{50%{transform:scale(1.09);opacity:.7}}
+
+/* ESCANOR yazısı */
+h1{margin:4px -4px 0;text-align:center;font-size:52px;font-weight:900;letter-spacing:.08em}
+h1 svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 0 9px #ff8a00bb) drop-shadow(0 8px 20px #ff2d0077)}
+.parilti{animation:kay 4.2s ease-in-out infinite}
+@keyframes kay{0%,52%{transform:translateX(0) skewX(-18deg)}100%{transform:translateX(1150px) skewX(-18deg)}}
+.slogan{display:flex;align-items:center;gap:10px;justify-content:center;color:var(--soluk);letter-spacing:.24em;font-size:11px;font-weight:600;margin:10px 0 20px;white-space:nowrap}
+.slogan::before,.slogan::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,#ffb400aa)}
+.slogan::after{transform:scaleX(-1)}
+
+/* düğmeler */
+.izgara{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dugme{--r:#ffb400;--kes:polygon(13px 0,100% 0,100% calc(100% - 13px),calc(100% - 13px) 100%,0 100%,0 13px);display:block;padding:1.5px;color:var(--yazi);text-decoration:none;clip-path:var(--kes);
+  background:linear-gradient(135deg,#ffe08a,#8a4200 32%,#3a1b03 60%,#ff9d0a);opacity:0;transform:translateY(16px);animation:gel .6s cubic-bezier(.2,.8,.2,1) forwards}
+.ic{position:relative;display:flex;align-items:center;gap:11px;padding:11px 12px;clip-path:var(--kes);background:linear-gradient(160deg,#2b1607f2,#120803f5);overflow:hidden}
+.ic::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,#ffdc7a2e 50%,transparent 65%);transform:translateX(-120%);animation:supur 5.5s ease-in-out infinite;animation-delay:inherit}
+@keyframes supur{0%,70%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+.simge{flex:none;width:36px;height:36px;display:grid;place-items:center;color:var(--r);background:color-mix(in srgb,var(--r) 17%,#0b0502);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--r) 55%,transparent);clip-path:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px)}
+.simge svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ad{font-weight:800;letter-spacing:.02em;line-height:1.15}
+.ad small{display:block;font-weight:600;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#d79a3c}
+a.dugme:active{transform:scale(.97)}
 .dugme.genis{grid-column:1/-1}
-@keyframes gel{to{transform:none;opacity:1}}
-.takvim{margin-top:22px;padding:14px 16px;border-radius:18px;background:#0e1018cc;border:1px solid #ffffff12}
-.takvim h2{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--ana);margin-bottom:8px}
-.takvim div{display:flex;justify-content:space-between;padding:6px 0;border-top:1px solid #ffffff0d}
-footer{margin-top:26px;text-align:center;color:#5d6578;font-size:11px;letter-spacing:.08em}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.dugme{opacity:1;transform:none}}
-body.durgun *,body.durgun *::before,body.durgun *::after{animation:none!important;transition:none!important}body.durgun .dugme{opacity:1;transform:none}
+.dugme.genis .ic{justify-content:center}
+@keyframes gel{to{opacity:1;transform:none}}
+
+.takvim{margin-top:18px;padding:12px 16px;background:#140a04d9;border:1px solid #ffb4002e;border-radius:12px}
+.takvim h2{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ana);margin-bottom:6px}
+.takvim div{display:flex;justify-content:space-between;padding:5px 0;border-top:1px solid #ffffff10}
+footer{margin-top:18px;text-align:center;color:#7d6745;font-size:10px;letter-spacing:.5em;padding-left:.5em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.dugme{opacity:1;transform:none}.parilti{display:none}}
+body.durgun *,body.durgun *::before,body.durgun *::after{animation:none!important;transition:none!important}body.durgun .dugme{opacity:1;transform:none}body.durgun .parilti{display:none}
 </style>
 </head>
 <body>
-<div class="isik"></div>
-<canvas id="kivilcim"></canvas>
+<div class="zemin"></div>
+<video id="video" muted loop playsinline autoplay preload="auto" hidden></video>
+<div class="perde"></div>
+<canvas id="kor"></canvas>
 <main>
-  <section class="kahraman">
-    <div class="cerceve" id="cerceve">
-      <div class="bos" id="bos"><div><svg viewBox="0 0 100 120" fill="none" stroke="currentColor" stroke-width="3"><circle cx="50" cy="34" r="20"/><path d="M14 116c4-30 18-46 36-46s32 16 36 46"/></svg><div>Karakter görseli<br>buraya gelecek</div></div></div>
-    </div>
-  </section>
-  <h1 id="ad">KILLRUSH</h1>
+  <div class="arma" id="arma" aria-hidden="true">
+    <div class="hale"></div>
+    <svg viewBox="0 0 240 240">
+      <defs>
+        <radialGradient id="isin" gradientUnits="userSpaceOnUse" cx="120" cy="120" r="126"><stop offset=".45" stop-color="#fff3b0"/><stop offset=".72" stop-color="#ffab12"/><stop offset="1" stop-color="#ff3d00" stop-opacity=".15"/></radialGradient>
+        <radialGradient id="disk"><stop offset="0" stop-color="#4a1d00"/><stop offset="1" stop-color="#0d0502"/></radialGradient>
+        <linearGradient id="altinE" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="140"><stop offset="0" stop-color="#fffbe6"/><stop offset=".4" stop-color="#ffd65a"/><stop offset=".7" stop-color="#ff9d0a"/><stop offset="1" stop-color="#d33a08"/></linearGradient>
+      </defs>
+      <g class="donen" id="isinlar" fill="url(#isin)"></g>
+      <g class="ters"><circle cx="120" cy="120" r="78" fill="none" stroke="#ffcf5a" stroke-width="1.4" stroke-dasharray="2 9"/></g>
+      <circle cx="120" cy="120" r="69" fill="#ffb400"/>
+      <circle cx="120" cy="120" r="64" fill="url(#disk)" stroke="#fff0b0" stroke-width="1.5"/>
+      <circle cx="120" cy="120" r="56" fill="none" stroke="#ffb40066" stroke-width="1"/>
+      <path id="monogram" transform="translate(93 79) scale(.59)" fill="url(#altinE)" stroke="#fff1b8" stroke-width="2.5" d="M0 0H88L78 26H28V56H66L56 80H28V114H80L92 140H0L6 70Z"/>
+    </svg>
+  </div>
+
+  <h1 id="ad" aria-label="ESCANOR">
+    <svg viewBox="-8 -6 754 178" role="img" aria-label="ESCANOR">
+      <defs>
+        <path id="gE" d="M0 0H88L78 26H28V56H66L56 80H28V114H80L92 140H0L6 70Z"/>
+        <path id="gS" d="M14 0H90L80 26H30L26 30V52L30 56H72L90 74V122L72 140H0L9 114H60L64 110V86L60 82H18L0 64V14Z"/>
+        <path id="gC" d="M18 0H92L82 26H32L28 32V108L34 114H80L92 140H18L0 122V18Z"/>
+        <path id="gA" fill-rule="evenodd" clip-rule="evenodd" d="M36 0H60L96 140H68L62 114H34L28 140H0ZM48 38L38 88H58Z"/>
+        <path id="gN" d="M0 0H28L66 82V0H94V140H68L28 56V140H0Z"/>
+        <path id="gO" fill-rule="evenodd" clip-rule="evenodd" d="M20 0H74L94 20V120L74 140H20L0 120V20ZM32 26L28 30V110L32 114H62L66 110V30L62 26Z"/>
+        <path id="gR" fill-rule="evenodd" clip-rule="evenodd" d="M0 0H72L92 20V64L76 80L98 140H68L49 84H28V140H0ZM28 26V58H60L64 54V30L60 26Z"/>
+        <linearGradient id="altin" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="140"><stop offset="0" stop-color="#fffdf0"/><stop offset=".34" stop-color="#ffdd66"/><stop offset=".5" stop-color="#ffab12"/><stop offset=".52" stop-color="#ffe9a0"/><stop offset=".72" stop-color="#ff8a00"/><stop offset="1" stop-color="#b81f06"/></linearGradient>
+        <linearGradient id="beyaz"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+        <linearGradient id="kilic"><stop offset="0" stop-color="#ff6a00" stop-opacity="0"/><stop offset=".5" stop-color="#ffe08a"/><stop offset="1" stop-color="#ff6a00" stop-opacity="0"/></linearGradient>
+        <clipPath id="harfler">
+          <use href="#gE"/><use href="#gS" x="106"/><use href="#gC" x="210"/><use href="#gA" x="314"/><use href="#gN" x="424"/><use href="#gO" x="532"/><use href="#gR" x="640"/>
+        </clipPath>
+      </defs>
+      <g fill="url(#altin)" stroke="#fff1b8" stroke-width="2.2" stroke-linejoin="miter">
+        <use href="#gE"/><use href="#gS" x="106"/><use href="#gC" x="210"/><use href="#gA" x="314"/><use href="#gN" x="424"/><use href="#gO" x="532"/><use href="#gR" x="640"/>
+      </g>
+      <g clip-path="url(#harfler)"><rect class="parilti" x="-190" y="-10" width="110" height="165" fill="url(#beyaz)" transform="skewX(-18)"/></g>
+      <path d="M0 156L369 149L738 156L369 169Z" fill="url(#kilic)"/>
+    </svg>
+  </h1>
   <p class="slogan" id="slogan"></p>
   <nav class="izgara" id="izgara" aria-label="Sosyal medya"></nav>
   <section class="takvim" id="takvim" hidden><h2>Yayın günleri</h2></section>
-  <footer>TASLAK · bağlantılar sahibi tarafından eklenecek</footer>
+  <footer>ESCANOR</footer>
 </main>
 <script src="ayarlar.js"></script>
 <script>
 (function () {
-  var A = window.KILLRUSH || {}, kok = document.documentElement.style;
+  var A = window.ESCANOR || {}, kok = document.documentElement.style;
+  var hareketsiz = A.animasyon === false || matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (A.renkler) { if (A.renkler.ana) kok.setProperty('--ana', A.renkler.ana); if (A.renkler.ikinci) kok.setProperty('--ikinci', A.renkler.ikinci); if (A.renkler.arka) kok.setProperty('--arka', A.renkler.arka); }
   if (A.animasyon === false) document.body.classList.add('durgun');
-  document.getElementById('ad').textContent = A.ad || 'KILLRUSH';
-  document.title = A.ad || 'KILLRUSH';
+  var ad = A.ad || 'ESCANOR';
+  document.title = ad;
+  // Yazı elle çizildi (ESCANOR). Ad değiştirilirse düz yazı gösterilir.
+  if (ad !== 'ESCANOR') { var h = document.getElementById('ad'); h.textContent = ad; h.setAttribute('aria-label', ad); }
   document.getElementById('slogan').textContent = A.slogan || '';
+
+  // Güneş ışınları
+  var isinlar = document.getElementById('isinlar');
+  for (var i = 0; i < 24; i++) {
+    var uzun = i % 2 === 0, a = i * Math.PI / 12, g = (uzun ? 4.6 : 3.2) * Math.PI / 180, uc = uzun ? 124 : 101;
+    var n = function (r, t) { return (120 + r * Math.cos(t)).toFixed(1) + ',' + (120 + r * Math.sin(t)).toFixed(1); };
+    var p = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+    p.setAttribute('points', n(72, a - g) + ' ' + n(uc, a) + ' ' + n(72, a + g));
+    isinlar.appendChild(p);
+  }
+
   if (A.karakterGorseli) {
-    var img = new Image(); img.alt = A.ad || ''; img.decoding = 'async';
-    img.onload = function () { document.getElementById('bos').remove(); document.getElementById('cerceve').appendChild(img); };
+    var img = new Image(); img.alt = '';
+    img.onload = function () { document.getElementById('monogram').remove(); document.getElementById('arma').appendChild(img); };
     img.src = A.karakterGorseli;
   }
+
+  // Arka plan videosu: ayarlar.js → arkaVideo: 'dosya.mp4'
+  if (A.arkaVideo && !hareketsiz) {
+    var v = document.getElementById('video'); v.muted = true; v.src = A.arkaVideo;
+    v.addEventListener('loadeddata', function () { v.hidden = false; });
+    var oynat = function () { var s = v.play(); if (s && s.catch) s.catch(function () {}); };
+    oynat(); document.addEventListener('touchstart', oynat, { once: true });
+  }
+
+  var SIMGE = {
+    Twitch: '<path d="M4 4h16v11l-4 4h-4l-3 3v-3H4z"/><path d="M11 8v4M16 8v4"/>',
+    YouTube: '<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9l5 3-5 3z"/>',
+    Kick: '<path d="M13 2L4 14h7l-1 8 10-13h-7z"/>',
+    TikTok: '<path d="M14 3v12a4 4 0 1 1-4-4"/><path d="M14 3c.5 3 2.5 5 6 5.5"/>',
+    Instagram: '<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/>',
+    Discord: '<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><path d="M4 14h3v6H5a1 1 0 0 1-1-1zM20 14h-3v6h2a1 1 0 0 0 1-1z"/>',
+    Trovo: '<path d="M12 3l9 9-9 9-9-9z"/><path d="M12 8l4 4-4 4-4-4z"/>'
+  };
   // Yalnız http(s) adresleri açılır; boş ya da başka türlü adres "yakında" kalır
   var guvenli = function (u) { try { var x = new URL(u); return x.protocol === 'https:' || x.protocol === 'http:' ? x.href : ''; } catch (e) { return ''; } };
   var izgara = document.getElementById('izgara'), l = A.baglantilar || [];
   l.forEach(function (b, i) {
     var adres = guvenli(b.adres || ''), el = document.createElement(adres ? 'a' : 'div');
     el.className = 'dugme' + (adres ? '' : ' yakinda') + (l.length % 2 && i === l.length - 1 ? ' genis' : '');
-    el.style.setProperty('--r', b.renk || '#888');
-    el.style.animationDelay = (0.08 * i + 0.2) + 's';
+    el.style.setProperty('--r', b.renk || '#ffb400');
+    el.style.animationDelay = (0.07 * i + 0.25) + 's';
     if (adres) { el.href = adres; el.target = '_blank'; el.rel = 'noopener noreferrer'; }
-    var n = document.createElement('span'); n.className = 'nokta'; n.textContent = (b.ad || '?').charAt(0);
-    var y = document.createElement('span'); y.textContent = b.ad || '';
-    var s = document.createElement('small'); s.textContent = adres ? 'takip et' : 'yakında'; y.appendChild(s);
-    el.appendChild(n); el.appendChild(y); izgara.appendChild(el);
+    var ic = document.createElement('span'); ic.className = 'ic';
+    var s = document.createElement('span'); s.className = 'simge';
+    s.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + (SIMGE[b.ad] || '<circle cx="12" cy="12" r="7"/>') + '</svg>';
+    var y = document.createElement('span'); y.className = 'ad'; y.textContent = b.ad || '';
+    var k = document.createElement('small'); k.textContent = adres ? 'takip et ›' : 'yakında'; y.appendChild(k);
+    ic.appendChild(s); ic.appendChild(y); el.appendChild(ic); izgara.appendChild(el);
   });
-  var g = A.yayinGunleri || [];
-  if (g.length) {
+  var g2 = A.yayinGunleri || [];
+  if (g2.length) {
     var t = document.getElementById('takvim'); t.hidden = false;
-    g.forEach(function (x) { var d = document.createElement('div'); var a = document.createElement('span'); a.textContent = x.gun || ''; var b = document.createElement('b'); b.textContent = x.saat || ''; d.appendChild(a); d.appendChild(b); t.appendChild(d); });
+    g2.forEach(function (x) { var d = document.createElement('div'); var a = document.createElement('span'); a.textContent = x.gun || ''; var b = document.createElement('b'); b.textContent = x.saat || ''; d.appendChild(a); d.appendChild(b); t.appendChild(d); });
   }
-  // Kıvılcımlar: hafif (en çok 40 parçacık), sekme gizliyken durur, "hareketi azalt" açıksa hiç çizilmez
-  var c = document.getElementById('kivilcim');
-  if (A.animasyon === false || matchMedia('(prefers-reduced-motion: reduce)').matches || !c.getContext) return;
+
+  // Yükselen korlar: tek parıltı resmi bir kez çizilir, sonra kopyalanır (telefonda hafif)
+  var c = document.getElementById('kor');
+  if (hareketsiz || !c.getContext) return;
   var x = c.getContext('2d'), dpr = Math.min(2, devicePixelRatio || 1), W = 0, H = 0, P = [];
+  var nokta = document.createElement('canvas'); nokta.width = nokta.height = 64;
+  var nx = nokta.getContext('2d'), gr = nx.createRadialGradient(32, 32, 0, 32, 32, 32);
+  gr.addColorStop(0, 'rgba(255,246,200,1)'); gr.addColorStop(0.18, 'rgba(255,180,40,.95)'); gr.addColorStop(0.5, 'rgba(255,80,0,.25)'); gr.addColorStop(1, 'rgba(255,60,0,0)');
+  nx.fillStyle = gr; nx.fillRect(0, 0, 64, 64);
   var boyut = function () { W = c.width = innerWidth * dpr; H = c.height = innerHeight * dpr; };
   boyut(); addEventListener('resize', boyut);
-  var renk = [getComputedStyle(document.documentElement).getPropertyValue('--ana').trim() || '#ffb400', getComputedStyle(document.documentElement).getPropertyValue('--ikinci').trim() || '#ff3b3b'];
-  for (var i = 0; i < 40; i++) P.push({ x: Math.random() * W, y: Math.random() * H, v: (0.3 + Math.random() * 0.9) * dpr, r: (0.6 + Math.random() * 1.8) * dpr, a: Math.random(), k: renk[i % 2] });
+  var yeni = function (alttan) { return { x: Math.random() * W, y: alttan ? H + 20 : Math.random() * H, v: (0.4 + Math.random() * 1.3) * dpr, r: (3 + Math.random() * Math.random() * 16) * dpr, f: Math.random() * 6.283 }; };
+  for (var j = 0; j < 55; j++) P.push(yeni(false));
   var ciz = function () {
-    if (document.hidden) return requestAnimationFrame(ciz);
-    x.clearRect(0, 0, W, H);
-    for (var j = 0; j < P.length; j++) {
-      var p = P[j]; p.y -= p.v; p.x += Math.sin((p.y + j * 40) / (60 * dpr)) * 0.3 * dpr; p.a += 0.01;
-      if (p.y < -10) { p.y = H + 10; p.x = Math.random() * W; }
-      x.globalAlpha = 0.35 + 0.35 * Math.sin(p.a * 3); x.fillStyle = p.k; x.beginPath(); x.arc(p.x, p.y, p.r, 0, 6.283); x.fill();
+    if (!document.hidden) {
+      x.clearRect(0, 0, W, H); x.globalCompositeOperation = 'lighter';
+      for (var j = 0; j < P.length; j++) {
+        var p = P[j]; p.y -= p.v; p.f += 0.03; p.x += Math.sin(p.f) * 0.45 * dpr;
+        if (p.y < -30) P[j] = p = yeni(true);
+        x.globalAlpha = Math.max(0, Math.min(1, p.y / H)) * (0.55 + 0.45 * Math.sin(p.f * 2.3));
+        x.drawImage(nokta, p.x - p.r, p.y - p.r, p.r * 2, p.r * 2);
+      }
     }
     requestAnimationFrame(ciz);
   };
