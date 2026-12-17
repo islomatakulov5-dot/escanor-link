@@ -125,9 +125,8 @@ body.durgun *,body.durgun *::before,body.durgun *::after{animation:none!importan
   <footer>ESCANOR</footer>
   </div>
 </main>
-<script src="ayarlar.js"></script>
 <script>
-(function () {
+function basla() {
   var A = window.ESCANOR || {}, kok = document.documentElement.style;
   var hareketsiz = A.animasyon === false || matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (A.renkler) { if (A.renkler.ana) kok.setProperty('--ana', A.renkler.ana); if (A.renkler.ikinci) kok.setProperty('--ikinci', A.renkler.ikinci); if (A.renkler.arka) kok.setProperty('--arka', A.renkler.arka); }
@@ -222,7 +221,12 @@ body.durgun *,body.durgun *::before,body.durgun *::after{animation:none!importan
     requestAnimationFrame(ciz);
   };
   requestAnimationFrame(ciz);
-})();
+}
+// Ayar dosyasi her acilista taze okunur: tarayici eski baglantilari onbellekten gostermesin
+var ayarBetigi = document.createElement('script');
+ayarBetigi.src = 'ayarlar.js?t=' + Date.now();
+ayarBetigi.onload = ayarBetigi.onerror = basla;
+document.body.appendChild(ayarBetigi);
 </script>
 </body>
 </html>
