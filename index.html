@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07080c">
+<meta name="robots" content="noindex">
+<title>KILLRUSH</title>
+<style>
+:root{--ana:#ffb400;--ikinci:#ff3b3b;--arka:#07080c;--yazi:#f4f6fb;--soluk:#9aa3b5}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--arka);color:var(--yazi);font:16px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+canvas#kivilcim{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.isik{position:fixed;inset:-30%;z-index:0;pointer-events:none;background:radial-gradient(40% 30% at 20% 20%,color-mix(in srgb,var(--ikinci) 35%,transparent),transparent 70%),radial-gradient(45% 35% at 85% 75%,color-mix(in srgb,var(--ana) 30%,transparent),transparent 70%);filter:blur(30px);animation:suzul 14s ease-in-out infinite alternate}
+@keyframes suzul{to{transform:translate(4%,-3%) rotate(8deg)}}
+main{position:relative;z-index:1;max-width:460px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 28px) 18px calc(env(safe-area-inset-bottom) + 28px)}
+.kahraman{position:relative;display:grid;place-items:center;margin-bottom:18px}
+.cerceve{width:min(62vw,250px);aspect-ratio:3/4;border-radius:26px;position:relative;overflow:hidden;background:linear-gradient(160deg,#151823,#0b0d14);box-shadow:0 0 0 1px #ffffff14,0 30px 80px -20px color-mix(in srgb,var(--ana) 45%,transparent)}
+.cerceve::before{content:"";position:absolute;inset:-2px;border-radius:28px;padding:2px;background:conic-gradient(from var(--aci,0deg),var(--ana),var(--ikinci),transparent 40%,var(--ana));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:don 5s linear infinite}
+@property --aci{syntax:'<angle>';initial-value:0deg;inherits:false}
+@keyframes don{to{--aci:360deg}}
+.cerceve img{width:100%;height:100%;object-fit:cover;display:block}
+.bos{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--soluk);font-size:13px;padding:20px}
+.bos svg{width:64%;opacity:.5;margin-bottom:8px}
+h1{font-size:clamp(44px,14vw,64px);font-weight:900;letter-spacing:.06em;line-height:1;text-align:center;margin-top:-34px;position:relative;
+  background:linear-gradient(100deg,#fff 0%,var(--ana) 35%,#fff 50%,var(--ikinci) 70%,#fff 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:parla 5s linear infinite;text-shadow:0 0 30px color-mix(in srgb,var(--ana) 25%,transparent)}
+@keyframes parla{to{background-position:-250% 0}}
+.slogan{text-align:center;color:var(--soluk);letter-spacing:.18em;font-size:12px;margin:10px 0 26px}
+.izgara{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dugme{--r:#888;position:relative;display:flex;align-items:center;gap:10px;padding:16px 14px;border-radius:18px;text-decoration:none;color:var(--yazi);font-weight:700;
+  background:linear-gradient(145deg,color-mix(in srgb,var(--r) 22%,#10121a),#0d0f16);border:1px solid color-mix(in srgb,var(--r) 45%,transparent);
+  box-shadow:0 10px 30px -14px var(--r);transform:translateY(14px);opacity:0;animation:gel .6s cubic-bezier(.2,.8,.2,1) forwards;overflow:hidden}
+.dugme::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,#ffffff22 50%,transparent 70%);transform:translateX(-100%);transition:transform .6s}
+.dugme:active{transform:scale(.97)}.dugme:hover::after{transform:translateX(100%)}
+.dugme .nokta{width:34px;height:34px;border-radius:11px;background:var(--r);display:grid;place-items:center;color:#000;font-weight:900;font-size:15px;flex:none;box-shadow:0 0 18px -2px var(--r)}
+.dugme small{display:block;font-weight:500;color:var(--soluk);font-size:11px}
+.dugme.yakinda{filter:saturate(.25);opacity:.55!important;pointer-events:none}
+.dugme.genis{grid-column:1/-1}
+@keyframes gel{to{transform:none;opacity:1}}
+.takvim{margin-top:22px;padding:14px 16px;border-radius:18px;background:#0e1018cc;border:1px solid #ffffff12}
+.takvim h2{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--ana);margin-bottom:8px}
+.takvim div{display:flex;justify-content:space-between;padding:6px 0;border-top:1px solid #ffffff0d}
+footer{margin-top:26px;text-align:center;color:#5d6578;font-size:11px;letter-spacing:.08em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.dugme{opacity:1;transform:none}}
+body.durgun *,body.durgun *::before,body.durgun *::after{animation:none!important;transition:none!important}body.durgun .dugme{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<div class="isik"></div>
+<canvas id="kivilcim"></canvas>
+<main>
+  <section class="kahraman">
+    <div class="cerceve" id="cerceve">
+      <div class="bos" id="bos"><div><svg viewBox="0 0 100 120" fill="none" stroke="currentColor" stroke-width="3"><circle cx="50" cy="34" r="20"/><path d="M14 116c4-30 18-46 36-46s32 16 36 46"/></svg><div>Karakter görseli<br>buraya gelecek</div></div></div>
+    </div>
+  </section>
+  <h1 id="ad">KILLRUSH</h1>
+  <p class="slogan" id="slogan"></p>
+  <nav class="izgara" id="izgara" aria-label="Sosyal medya"></nav>
+  <section class="takvim" id="takvim" hidden><h2>Yayın günleri</h2></section>
+  <footer>TASLAK · bağlantılar sahibi tarafından eklenecek</footer>
+</main>
+<script src="ayarlar.js"></script>
+<script>
+(function () {
+  var A = window.KILLRUSH || {}, kok = document.documentElement.style;
+  if (A.renkler) { if (A.renkler.ana) kok.setProperty('--ana', A.renkler.ana); if (A.renkler.ikinci) kok.setProperty('--ikinci', A.renkler.ikinci); if (A.renkler.arka) kok.setProperty('--arka', A.renkler.arka); }
+  if (A.animasyon === false) document.body.classList.add('durgun');
+  document.getElementById('ad').textContent = A.ad || 'KILLRUSH';
+  document.title = A.ad || 'KILLRUSH';
+  document.getElementById('slogan').textContent = A.slogan || '';
+  if (A.karakterGorseli) {
+    var img = new Image(); img.alt = A.ad || ''; img.decoding = 'async';
+    img.onload = function () { document.getElementById('bos').remove(); document.getElementById('cerceve').appendChild(img); };
+    img.src = A.karakterGorseli;
+  }
+  // Yalnız http(s) adresleri açılır; boş ya da başka türlü adres "yakında" kalır
+  var guvenli = function (u) { try { var x = new URL(u); return x.protocol === 'https:' || x.protocol === 'http:' ? x.href : ''; } catch (e) { return ''; } };
+  var izgara = document.getElementById('izgara'), l = A.baglantilar || [];
+  l.forEach(function (b, i) {
+    var adres = guvenli(b.adres || ''), el = document.createElement(adres ? 'a' : 'div');
+    el.className = 'dugme' + (adres ? '' : ' yakinda') + (l.length % 2 && i === l.length - 1 ? ' genis' : '');
+    el.style.setProperty('--r', b.renk || '#888');
+    el.style.animationDelay = (0.08 * i + 0.2) + 's';
+    if (adres) { el.href = adres; el.target = '_blank'; el.rel = 'noopener noreferrer'; }
+    var n = document.createElement('span'); n.className = 'nokta'; n.textContent = (b.ad || '?').charAt(0);
+    var y = document.createElement('span'); y.textContent = b.ad || '';
+    var s = document.createElement('small'); s.textContent = adres ? 'takip et' : 'yakında'; y.appendChild(s);
+    el.appendChild(n); el.appendChild(y); izgara.appendChild(el);
+  });
+  var g = A.yayinGunleri || [];
+  if (g.length) {
+    var t = document.getElementById('takvim'); t.hidden = false;
+    g.forEach(function (x) { var d = document.createElement('div'); var a = document.createElement('span'); a.textContent = x.gun || ''; var b = document.createElement('b'); b.textContent = x.saat || ''; d.appendChild(a); d.appendChild(b); t.appendChild(d); });
+  }
+  // Kıvılcımlar: hafif (en çok 40 parçacık), sekme gizliyken durur, "hareketi azalt" açıksa hiç çizilmez
+  var c = document.getElementById('kivilcim');
+  if (A.animasyon === false || matchMedia('(prefers-reduced-motion: reduce)').matches || !c.getContext) return;
+  var x = c.getContext('2d'), dpr = Math.min(2, devicePixelRatio || 1), W = 0, H = 0, P = [];
+  var boyut = function () { W = c.width = innerWidth * dpr; H = c.height = innerHeight * dpr; };
+  boyut(); addEventListener('resize', boyut);
+  var renk = [getComputedStyle(document.documentElement).getPropertyValue('--ana').trim() || '#ffb400', getComputedStyle(document.documentElement).getPropertyValue('--ikinci').trim() || '#ff3b3b'];
+  for (var i = 0; i < 40; i++) P.push({ x: Math.random() * W, y: Math.random() * H, v: (0.3 + Math.random() * 0.9) * dpr, r: (0.6 + Math.random() * 1.8) * dpr, a: Math.random(), k: renk[i % 2] });
+  var ciz = function () {
+    if (document.hidden) return requestAnimationFrame(ciz);
+    x.clearRect(0, 0, W, H);
+    for (var j = 0; j < P.length; j++) {
+      var p = P[j]; p.y -= p.v; p.x += Math.sin((p.y + j * 40) / (60 * dpr)) * 0.3 * dpr; p.a += 0.01;
+      if (p.y < -10) { p.y = H + 10; p.x = Math.random() * W; }
+      x.globalAlpha = 0.35 + 0.35 * Math.sin(p.a * 3); x.fillStyle = p.k; x.beginPath(); x.arc(p.x, p.y, p.r, 0, 6.283); x.fill();
+    }
+    requestAnimationFrame(ciz);
+  };
+  requestAnimationFrame(ciz);
+})();
+</script>
+</body>
+</html>
