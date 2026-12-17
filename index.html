@@ -20,7 +20,10 @@ main{position:relative;z-index:1;min-height:100vh;min-height:100dvh;display:flex
 /* arka plan videosu: telefonda üstte tam genişlik, aşağı doğru zemine karışır */
 .sahne{display:none;position:relative;width:100%;aspect-ratio:4/3;max-height:42vh;flex:none;margin:0 auto -30px;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
 .sahne video,.sahne img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.sahne img[hidden]{display:none}
+.sahne img[hidden],.sahne video[hidden]{display:none}
+.sahne{background:center/cover no-repeat}
+/* dokunmatik telefon: maske yerine ustune gecis (iPhone maskeli videoyu/resmi dondurabiliyor) */
+@media (pointer:coarse) and (max-aspect-ratio:1/1){.sahne{-webkit-mask-image:none;mask-image:none}.sahne::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 66%,#220c02 99%,#210b02);pointer-events:none}}
 body.videolu main{justify-content:flex-start;padding-top:env(safe-area-inset-top)}
 body.videolu .sahne{display:block}
 body.videolu .arma{display:none}
@@ -159,7 +162,14 @@ function basla() {
     var v = document.getElementById('video'); v.muted = true;
     if (A.kapakGorseli) v.poster = A.kapakGorseli;
     document.body.classList.add('videolu');
-    if (!hareketsiz) {
+    var sahne = v.parentNode;
+    if (A.kapakGorseli) sahne.style.backgroundImage = 'url(' + JSON.stringify(A.kapakGorseli) + ')';
+    // Dokunmatik cihazda (telefon/tablet) video yerine dogrudan hareketli resim: iPhone'da otomatik oynatma kisitlarina takilmaz
+    var dokunmatik = matchMedia('(pointer: coarse)').matches || navigator.maxTouchPoints > 1;
+    if (!hareketsiz && dokunmatik && A.yedekAnimasyon) {
+      v.removeAttribute('autoplay'); v.hidden = true;
+      var resim = document.getElementById('yedek'); resim.src = A.yedekAnimasyon; resim.hidden = false;
+    } else if (!hareketsiz) {
       // iPhone 'dusuk guc modu' ya da uygulama ici tarayici videoyu baslatmayabilir: o zaman hareketli resim gosterilir
       var yedek = document.getElementById('yedek');
       var yedekAc = function () { if (!A.yedekAnimasyon) return; if (!yedek.getAttribute('src')) yedek.src = A.yedekAnimasyon; yedek.hidden = false; };

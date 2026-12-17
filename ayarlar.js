@@ -9,7 +9,7 @@ window.ESCANOR = {
   arkaVideo: 'arka.mp4',
   // Video açılmadan önce (ve "hareketi azalt" açıkken) görünen resim
   kapakGorseli: 'kapak.jpg',
-  // Video otomatik oynamazsa (iPhone dusuk guc modu) gosterilen hareketli resim
+  // Telefonda video yerine gosterilen hareketli resim (videoyu degistirirsen bunu da yeniden uret)
   yedekAnimasyon: 'arka.webp',
   // false yapılırsa sayfa tamamen durgun olur (telefonda "hareketi azalt" açıksa zaten durgun)
   animasyon: true,
