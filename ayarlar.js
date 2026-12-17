@@ -15,7 +15,7 @@ window.ESCANOR = {
   baglantilar: [
     { ad: 'Twitch', renk: '#a970ff', adres: '' },
     { ad: 'YouTube', renk: '#ff4444', adres: '' },
-    { ad: 'Kick', renk: '#53fc18', adres: '' },
+    { ad: 'Kick', renk: '#53fc18', adres: 'https://kick.com/eskanorkim' },
     { ad: 'TikTok', renk: '#25f4ee', adres: 'https://www.tiktok.com/@killrush' },
     { ad: 'Instagram', renk: '#ff4f8b', adres: '' },
     { ad: 'Discord', renk: '#8b95ff', adres: '' },
