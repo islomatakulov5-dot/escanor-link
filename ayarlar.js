@@ -5,8 +5,10 @@ window.ESCANOR = {
   slogan: 'MOBILE LEGENDS · GRANGER',
   // Güneşin ortasındaki görsel: bu klasöre bir PNG/WebP koyup adını yaz. Boşken "E" arması görünür.
   karakterGorseli: '',
-  // Arka plan videosu: bu klasöre kısa bir MP4 koyup adını yaz. Boşken güneş ve korlar görünür.
-  arkaVideo: '',
+  // Arka plan videosu: bu klasöre kısa, SESSİZ bir MP4 koyup adını yaz. Boşken güneş arması görünür.
+  arkaVideo: 'arka.mp4',
+  // Video açılmadan önce (ve "hareketi azalt" açıkken) görünen resim
+  kapakGorseli: 'kapak.jpg',
   // false yapılırsa sayfa tamamen durgun olur (telefonda "hareketi azalt" açıksa zaten durgun)
   animasyon: true,
   renkler: { ana: '#ffb400', ikinci: '#ff4d1a', arka: '#070403' },
