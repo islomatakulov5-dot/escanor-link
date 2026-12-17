@@ -18,7 +18,7 @@ window.ESCANOR = {
     { ad: 'Kick', renk: '#53fc18', adres: 'https://kick.com/eskanorkim' },
     { ad: 'TikTok', renk: '#25f4ee', adres: 'https://www.tiktok.com/@killrush' },
     { ad: 'Instagram', renk: '#ff4f8b', adres: 'https://www.instagram.com/kill_rush_zum' },
-    { ad: 'Discord', renk: '#8b95ff', adres: 'https://discord.gg/XFE2sdR5V' },
+    { ad: 'Discord', renk: '#8b95ff', adres: 'https://discord.gg/qxE5puNu8t' },
     { ad: 'Trovo', renk: '#2fe37a', adres: '' },
   ],
   // Yayın günleri (isteğe bağlı): ör. [{ gun: 'Cuma', saat: '21:00' }]. Boşsa bölüm görünmez.
