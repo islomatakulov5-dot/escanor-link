@@ -13,7 +13,7 @@ window.ESCANOR = {
   animasyon: true,
   renkler: { ana: '#ffb400', ikinci: '#ff4d1a', arka: '#070403' },
   baglantilar: [
-    { ad: 'Twitch', renk: '#a970ff', adres: '' },
+    { ad: 'Twitch', renk: '#a970ff', adres: 'https://www.twitch.tv/eskanorzum' },
     { ad: 'YouTube', renk: '#ff4444', adres: '' },
     { ad: 'Kick', renk: '#53fc18', adres: 'https://kick.com/eskanorkim' },
     { ad: 'TikTok', renk: '#25f4ee', adres: 'https://www.tiktok.com/@killrush' },
