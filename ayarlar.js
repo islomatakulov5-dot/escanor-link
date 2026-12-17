@@ -17,7 +17,7 @@ window.ESCANOR = {
     { ad: 'YouTube', renk: '#ff4444', adres: 'https://www.youtube.com/@ESKANOR.ZUM7' },
     { ad: 'Kick', renk: '#53fc18', adres: 'https://kick.com/eskanorkim' },
     { ad: 'TikTok', renk: '#25f4ee', adres: 'https://www.tiktok.com/@killrush' },
-    { ad: 'Instagram', renk: '#ff4f8b', adres: '' },
+    { ad: 'Instagram', renk: '#ff4f8b', adres: 'https://www.instagram.com/kill_rush_zum' },
     { ad: 'Discord', renk: '#8b95ff', adres: 'https://discord.gg/XFE2sdR5V' },
     { ad: 'Trovo', renk: '#2fe37a', adres: '' },
   ],
