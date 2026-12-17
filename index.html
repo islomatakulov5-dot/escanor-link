@@ -19,7 +19,8 @@ main{position:relative;z-index:1;min-height:100vh;min-height:100dvh;display:flex
 
 /* arka plan videosu: telefonda üstte tam genişlik, aşağı doğru zemine karışır */
 .sahne{display:none;position:relative;width:100%;aspect-ratio:4/3;max-height:42vh;flex:none;margin:0 auto -30px;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
-.sahne video{width:100%;height:100%;object-fit:cover;display:block}
+.sahne video,.sahne img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.sahne img[hidden]{display:none}
 body.videolu main{justify-content:flex-start;padding-top:env(safe-area-inset-top)}
 body.videolu .sahne{display:block}
 body.videolu .arma{display:none}
@@ -67,7 +68,6 @@ a.dugme:active{transform:scale(.97)}
 .takvim h2{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ana);margin-bottom:6px}
 .takvim div{display:flex;justify-content:space-between;padding:5px 0;border-top:1px solid #ffffff10}
 footer{margin-top:18px;text-align:center;color:#7d6745;font-size:10px;letter-spacing:.5em;padding-left:.5em}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.dugme{opacity:1;transform:none}.parilti{display:none}}
 body.durgun *,body.durgun *::before,body.durgun *::after{animation:none!important;transition:none!important}body.durgun .dugme{opacity:1;transform:none}body.durgun .parilti{display:none}
 </style>
 </head>
@@ -76,7 +76,7 @@ body.durgun *,body.durgun *::before,body.durgun *::after{animation:none!importan
 <div class="perde"></div>
 <canvas id="kor"></canvas>
 <main>
-  <div class="sahne" aria-hidden="true"><video id="video" muted loop playsinline preload="auto" disablepictureinpicture></video></div>
+  <div class="sahne" aria-hidden="true"><video id="video" muted autoplay loop playsinline webkit-playsinline preload="auto" disablepictureinpicture></video><img id="yedek" alt="" hidden></div>
   <div class="sutun">
   <div class="arma" id="arma" aria-hidden="true">
     <div class="hale"></div>
@@ -128,7 +128,8 @@ body.durgun *,body.durgun *::before,body.durgun *::after{animation:none!importan
 <script>
 function basla() {
   var A = window.ESCANOR || {}, kok = document.documentElement.style;
-  var hareketsiz = A.animasyon === false || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Hareket yalniz ayarlar.js'teki animasyon: false ile kapanir (telefonun 'hareketi azalt' ayari sayfayi durdurmaz)
+  var hareketsiz = A.animasyon === false;
   if (A.renkler) { if (A.renkler.ana) kok.setProperty('--ana', A.renkler.ana); if (A.renkler.ikinci) kok.setProperty('--ikinci', A.renkler.ikinci); if (A.renkler.arka) kok.setProperty('--arka', A.renkler.arka); }
   if (A.animasyon === false) document.body.classList.add('durgun');
   var ad = A.ad || 'ESCANOR';
@@ -159,9 +160,16 @@ function basla() {
     if (A.kapakGorseli) v.poster = A.kapakGorseli;
     document.body.classList.add('videolu');
     if (!hareketsiz) {
-      v.src = A.arkaVideo;
-      var oynat = function () { var s = v.play(); if (s && s.catch) s.catch(function () {}); };
-      oynat(); document.addEventListener('touchstart', oynat, { once: true });
+      // iPhone 'dusuk guc modu' ya da uygulama ici tarayici videoyu baslatmayabilir: o zaman hareketli resim gosterilir
+      var yedek = document.getElementById('yedek');
+      var yedekAc = function () { if (!A.yedekAnimasyon) return; if (!yedek.getAttribute('src')) yedek.src = A.yedekAnimasyon; yedek.hidden = false; };
+      var oynat = function () { var s = v.play(); if (s && s.catch) s.catch(yedekAc); };
+      v.addEventListener('playing', function () { yedek.hidden = true; });
+      v.addEventListener('error', yedekAc);
+      v.src = A.arkaVideo; oynat();
+      setTimeout(function () { if (v.paused) yedekAc(); }, 2500);
+      ['touchend', 'click'].forEach(function (o) { document.addEventListener(o, function () { if (v.paused) oynat(); }, { passive: true }); });
+      document.addEventListener('visibilitychange', function () { if (!document.hidden && v.paused) oynat(); });
     }
   }
 
